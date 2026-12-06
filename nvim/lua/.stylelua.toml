@@ -1,0 +1,9 @@
+# Used by stylua, which conform.nvim runs on save for Lua files.
+# Without this, stylua defaults to tabs and 120 columns.
+column_width = 100
+line_endings = "Unix"
+indent_type = "Spaces"
+indent_width = 4
+quote_style = "AutoPreferDouble"
+call_parentheses = "Always"
+collapse_simple_statement = "FunctionOnly" # keeps one-line `function() ... end` in keys tables

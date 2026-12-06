@@ -1,0 +1,68 @@
+# ==============================================================================
+# kitty.conf
+# NOTE: kitty only allows comments on their own line, never after a value.
+# ==============================================================================
+
+# --- Fonts -------------------------------------------------------------------
+font_family       IosevkaTerm Nerd Font
+font_size         12.0
+# Ligatures stay on, except under the cursor so you can edit them
+disable_ligatures cursor
+
+# --- Cursor ------------------------------------------------------------------
+cursor_shape           block
+# Hollow block when the window loses focus, so you always know where you are
+cursor_shape_unfocused hollow
+cursor_blink_interval  0
+
+# --- Window ------------------------------------------------------------------
+window_padding_width        6
+window_margin_width         0
+single_window_padding_width -1
+# Split leftover pixels evenly around the grid instead of leaving a strip on one edge
+placement_strategy          center
+hide_window_decorations     titlebar-only
+remember_window_size        yes
+confirm_os_window_close     0
+
+# --- Behavior ----------------------------------------------------------------
+enable_audio_bell    no
+visual_bell_duration 0
+window_alert_on_bell no
+bell_on_tab          no
+scrollback_lines     10000
+copy_on_select       clipboard
+mouse_hide_wait      2.0
+strip_trailing_spaces smart
+url_style            curly
+# no-cursor: the shell can't change your cursor shape, so it stays a block
+shell_integration    enabled no-cursor
+
+# --- Keyboard ----------------------------------------------------------------
+# New tabs/windows open in the directory you are already in
+map ctrl+shift+t     new_tab_with_cwd
+map ctrl+shift+enter new_window_with_cwd
+
+# --- Tab bar -----------------------------------------------------------------
+# Only shown when you have 2+ kitty tabs; tmux handles day-to-day tabs.
+tab_bar_edge            bottom
+tab_bar_style           powerline
+tab_powerline_style     angled
+tab_bar_min_tabs        2
+tab_title_template      " {index}: {title} "
+active_tab_title_template " {index}: {title} "
+
+# BEGIN_KITTY_THEME
+# Tokyo Night
+include current-theme.conf
+# END_KITTY_THEME
+
+# --- Overrides (must stay BELOW the theme block so they win) ------------------
+# Tab colors match the tmux bar: green active tab, muted inactive tabs
+tab_bar_background      #16161e
+active_tab_foreground   #16161e
+active_tab_background   #9ece6a
+active_tab_font_style   bold
+inactive_tab_foreground #565f89
+inactive_tab_background #24283b
+inactive_tab_font_style normal
